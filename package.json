@@ -6,14 +6,16 @@
     "#/*": "./src/*"
   },
   "scripts": {
-    "dev": "vite dev --port 3000",
+    "dev": "cf dev",
     "generate-routes": "vite build",
     "build": "vite build",
     "preview": "vite preview",
     "biome:check": "biome check --error-on-warnings",
     "biome:fix": "biome check --write --error-on-warnings",
     "typecheck": "tsc --noEmit",
-    "check": "pnpm run typecheck && pnpm run biome:check"
+    "check": "pnpm run typecheck && pnpm run biome:check",
+    "deploy": "cf deploy",
+    "cf-typegen": "cf workers types"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.18",
@@ -29,6 +31,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
+    "@cloudflare/vite-plugin": "^2.2.3",
     "@rolldown/plugin-babel": "^0.3.2",
     "@tanstack/devtools-vite": "0.8.8",
     "@tanstack/intent": "0.5.7",
