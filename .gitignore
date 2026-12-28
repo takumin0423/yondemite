@@ -16,3 +16,6 @@ todos.json
 !.dev.vars.example
 !.env.example
 .cloudflare/
+
+# Vitest reports and artifacts
+.vitest/
