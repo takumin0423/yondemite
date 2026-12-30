@@ -13,6 +13,7 @@ Before editing files for a substantial task:
 ## Development workflow
 
 Follow [開発の進め方](docs/development-workflow.md). Prioritize the developer’s learning and understanding.
+For design, implementation, and review, follow the [architecture guide](docs/architecture.md) and the decisions linked there.
 
 - For consultation, investigation, and review, explain findings and suggest next steps without editing files. Run relevant checks without auto-fixing.
 - Let the developer design and write application logic, types, and tests. Offer hints first. Provide complete solutions or implement human-owned work only when explicitly requested, limited to that request.
