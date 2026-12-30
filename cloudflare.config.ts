@@ -1,4 +1,4 @@
-import type { CloudflareConfig } from "cf/config";
+import { bindings, type CloudflareConfig } from "cf/config";
 
 export default {
 	worker: {
@@ -18,5 +18,11 @@ export default {
 			},
 		},
 		entrypoint: "@tanstack/react-start/server-entry",
+		env: {
+			DB: bindings.d1({
+				name: "test-db",
+				id: "11111111-1111-4111-8111-111111111111",
+			}),
+		},
 	},
 } satisfies CloudflareConfig;
