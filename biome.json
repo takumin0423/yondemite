@@ -11,6 +11,8 @@
 		"includes": [
 			"**",
 			"!src/routeTree.gen.ts",
+			"!drizzle/*/snapshot.json",
+			"!drizzle/*/migration.sql",
 			"!pnpm-lock.yaml",
 			"!skills-lock.json",
 			"!.cta.json",
