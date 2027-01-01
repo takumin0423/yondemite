@@ -1,8 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { authClient } from "#/auth/auth-client";
+import { AuthCheck } from "#/routes/-components/auth-check";
 
 export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
+	const {
+		data: session,
+		isPending,
+		isRefetching,
+		error,
+		refetch,
+	} = authClient.useSession();
+
 	return (
 		<main className="grid min-h-dvh place-items-center bg-stone-50 px-5 py-16 text-center text-stone-900">
 			<div>
@@ -28,6 +38,63 @@ function Home() {
 					<br />
 					読んだ記事と一緒に、自分の言葉で。
 				</p>
+
+				{/* useSession() の動作確認用。確認が終わったら削除する */}
+				<section className="mt-10 text-left text-sm">
+					<div className="flex justify-center gap-2">
+						{session ? (
+							<button
+								type="button"
+								className="rounded bg-teal-800 px-3 py-2 text-white"
+								onClick={() => authClient.signOut()}
+							>
+								ログアウト
+							</button>
+						) : (
+							<button
+								type="button"
+								disabled={isPending}
+								className="rounded bg-teal-800 px-3 py-2 text-white disabled:opacity-50"
+								onClick={() =>
+									authClient.signIn.social({
+										provider: "google",
+										callbackURL: "/",
+									})
+								}
+							>
+								Googleでログイン
+							</button>
+						)}
+						<button
+							type="button"
+							className="rounded border border-stone-400 px-3 py-2"
+							onClick={() => refetch()}
+						>
+							refetch
+						</button>
+					</div>
+					<pre className="mt-4 max-w-[90vw] overflow-x-auto rounded bg-stone-200 p-4">
+						{JSON.stringify(
+							{
+								isPending,
+								isRefetching,
+								error: error && {
+									status: error.status,
+									message: error.message,
+								},
+								data: session && {
+									userId: session.user.id,
+									name: session.user.name,
+									expiresAt: session.session.expiresAt,
+								},
+							},
+							null,
+							2,
+						)}
+					</pre>
+
+					<AuthCheck />
+				</section>
 			</div>
 		</main>
 	);

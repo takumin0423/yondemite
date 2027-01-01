@@ -23,6 +23,10 @@ export default {
 				name: "test-db",
 				id: "11111111-1111-4111-8111-111111111111",
 			}),
+			BETTER_AUTH_SECRET: bindings.secret(),
+			BETTER_AUTH_URL: bindings.text("http://localhost:5173"),
+			GOOGLE_CLIENT_ID: bindings.secret(),
+			GOOGLE_CLIENT_SECRET: bindings.secret(),
 		},
 	},
 } satisfies CloudflareConfig;

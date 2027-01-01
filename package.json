@@ -22,12 +22,14 @@
 		"db:migrate:local": "cf d1 migrations apply 11111111-1111-4111-8111-111111111111 --local --dir ./drizzle --pattern 'drizzle/*/migration.sql'"
 	},
 	"dependencies": {
+		"@better-auth/drizzle-adapter": "^1.7.32",
 		"@tailwindcss/vite": "^4.1.18",
 		"@tanstack/react-devtools": "0.10.17",
 		"@tanstack/react-router": "1.172.1",
 		"@tanstack/react-router-devtools": "1.167.7",
 		"@tanstack/react-start": "1.170.3",
 		"@tanstack/router-core": "1.173.1",
+		"better-auth": "^1.7.32",
 		"drizzle-orm": "1.0.0-rc.6",
 		"react": "^19.2.0",
 		"react-dom": "^19.2.0",
