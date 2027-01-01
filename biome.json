@@ -21,34 +21,9 @@
 			"!**/*.md"
 		]
 	},
-	"formatter": {
-		"enabled": true,
-		"indentStyle": "tab"
-	},
-	"assist": { "actions": { "source": { "organizeImports": "on" } } },
-	"linter": {
-		"enabled": true,
-		"rules": {
-			"preset": "recommended",
-			"correctness": {
-				"noUndeclaredDependencies": "error"
-			},
-			"suspicious": {
-				"noImportCycles": "error"
-			},
-			"style": {
-				"noCommonJs": "error"
-			}
-		}
-	},
 	"css": {
 		"parser": {
 			"tailwindDirectives": true
-		}
-	},
-	"javascript": {
-		"formatter": {
-			"quoteStyle": "double"
 		}
 	},
 	"overrides": [
