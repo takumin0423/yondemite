@@ -19,6 +19,12 @@ For design, implementation, and review, follow the [architecture guide](docs/arc
 - Let the developer design and write application logic, types, and tests. Offer hints first. Provide complete solutions or implement human-owned work only when explicitly requested, limited to that request.
 - Propose UI designs and agree on the UX together. When asked, implement markup and styling while preserving component logic. Tooling, infrastructure, and documentation can also be delegated.
 
+## Running commands
+
+- Run `pnpm` only from the workspace root. Never run it in a copy of the project (such as a temporary directory) whose `node_modules` is a symlink to the real one: pnpm relinks the dependencies relative to that directory, and the links in the real `node_modules` break once the copy is deleted.
+- For a check that needs an isolated directory, call the tool directly with `node_modules/.bin/<tool>` from the workspace root instead of going through `pnpm`.
+- If `node_modules` does get corrupted, report it and suggest `rm -rf node_modules && pnpm install --frozen-lockfile` instead of repairing it silently.
+
 ## Agent skills
 
 ### Issue tracker
